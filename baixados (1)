@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Escolha de Presentes para Maria Alice 🎀</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #ffe6f2;
+        text-align: center;
+    }
+
+    header {
+        background-color: #ff99cc;
+        padding: 30px;
+        color: white;
+    }
+
+    .produtos {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .produto {
+        background-color: white;
+        border-radius: 15px;
+        width: 230px;
+        margin: 15px;
+        padding: 20px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+
+    .produto h2 {
+        color: #ff66b2;
+    }
+
+    button {
+        background-color: #ff66b2;
+        border: none;
+        padding: 10px 20px;
+        color: white;
+        border-radius: 20px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background-color: #ff3385;
+    }
+
+    .contador {
+        color: #777;
+        font-size: 14px;
+        margin-top: 8px;
+    }
+
+    footer {
+        background-color: #ff99cc;
+        color: white;
+        padding: 15px;
+        margin-top: 20px;
+    }
+</style>
+
+<script>
+    // Limite máximo de pessoas por item
+    const limite = 5;
+
+    // Contador de pessoas por item
+    const pessoas = {
+        perfume: 0,
+        roupas: 0,
+        skincare: 0,
+        cabelo: 0,
+        bodysplash: 0,
+        maquiagem: 0,
+        livro: 0
+    };
+
+    function escolher(item, nome) {
+        if (pessoas[item] >= limite) {
+            alert("💖 Este presente já foi escolhido por 5 pessoas 💖\nPor favor, escolha outro 🎀");
+        } else {
+            pessoas[item]++;
+            document.getElementById(item).innerText =
+                pessoas[item] + " de 5 pessoas já escolheram";
+            alert("✨ Presente escolhido com sucesso para Maria Alice ✨");
+        }
+    }
+</script>
+
+</head>
+<body>
+
+<header>
+    <h1>🎀 Escolha de Presentes para Maria Alice 🎀</h1>
+    <p>Cada presente pode ser escolhido por até 5 pessoas 💕</p>
+</header>
+
+<section class="produtos">
+
+    <div class="produto">
+        <h2>Perfume</h2>
+        <button onclick="escolher('perfume','Perfume')">Escolher</button>
+        <div class="contador" id="perfume">0 de 5 pessoas já escolheram</div>
+    </div>
+
+    <div class="produto">
+        <h2>Roupas</h2>
+        <button onclick="escolher('roupas','Roupas')">Escolher</button>
+        <div class="contador" id="roupas">0 de 5 pessoas já escolheram</div>
+    </div>
+
+    <div class="produto">
+        <h2>Produtos de Skincare</h2>
+        <button onclick="escolher('skincare','Skincare')">Escolher</button>
+        <div class="contador" id="skincare">0 de 5 pessoas já escolheram</div>
+    </div>
+
+    <div class="produto">
+        <h2>Produto de Cabelo</h2>
+        <button onclick="escolher('cabelo','Cabelo')">Escolher</button>
+        <div class="contador" id="cabelo">0 de 5 pessoas já escolheram</div>
+    </div>
+
+    <div class="produto">
+        <h2>Body Splash</h2>
+        <button onclick="escolher('bodysplash','Body Splash')">Escolher</button>
+        <div class="contador" id="bodysplash">0 de 5 pessoas já escolheram</div>
+    </div>
+
+    <div class="produto">
+        <h2>Maquiagem</h2>
+        <button onclick="escolher('maquiagem','Maquiagem')">Escolher</button>
+        <div class="contador" id="maquiagem">0 de 5 pessoas já escolheram</div>
+    </div>
+
+    <div class="produto">
+        <h2>Livro</h2>
+        <button onclick="escolher('livro','Livro')">Escolher</button>
+        <div class="contador" id="livro">0 de 5 pessoas já escolheram</div>
+    </div>
+
+</section>
+
+<footer>
+    <p>💗 Escolha de Presentes para Maria Alice © 2026</p>
+</footer>
+
+</body>
+</html>
